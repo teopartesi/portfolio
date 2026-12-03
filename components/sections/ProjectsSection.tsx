@@ -1,3 +1,4 @@
+import { Badge } from "@teopartesi/source-design-system";
 import { ExternalLink } from "lucide-react";
 
 import { projects } from "@/lib/data";
@@ -11,7 +12,7 @@ export function ProjectsSection() {
       title="Du code au déploiement, avec des preuves consultables."
       description="Ce portfolio est aussi un projet DevOps : les liens donnent accès au code, aux releases, aux workflows et à la documentation de l'infrastructure."
     >
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
           <article
             key={project.title}
@@ -25,15 +26,21 @@ export function ProjectsSection() {
                 {project.description}
               </p>
             </div>
+            {project.release && (
+              <div className="mt-5 rounded-lg border-l-2 border-ink-accent bg-surface px-4 py-3">
+                <a href={project.release.href} className="font-semibold text-ink-accent underline-offset-4 hover:underline focus-visible:outline-2">
+                  Release {project.release.version} ↗
+                </a>
+                <time dateTime={project.release.date} className="ml-3 text-xs text-muted">{project.release.label}</time>
+                <ul className="mt-2 space-y-1 text-sm text-foreground">
+                  {project.release.steps.map((step) => <li key={step}><span aria-hidden="true">✓ </span>{step}</li>)}
+                </ul>
+              </div>
+            )}
             <div className="mt-6">
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-accent-muted px-3 py-1 text-xs font-medium text-accent"
-                  >
-                    {tag}
-                  </span>
+                  <Badge key={tag}>{tag}</Badge>
                 ))}
               </div>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-5">
@@ -43,7 +50,7 @@ export function ProjectsSection() {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-ink-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     {link.label}
                     <ExternalLink

@@ -26,7 +26,7 @@ Follow the repository-wide rules in `AGENTS.md`, then use this workflow for fron
 
 ## Maintain the visual system
 
-- Preserve the dark neutral background, light foreground, cyan accents, restrained borders, and current spacing rhythm unless a redesign is explicitly requested.
+- Use the shared package for buttons and badges. Keep the warm light palette and violet/mint dark palette aligned with docs/DESIGN_SYSTEM.md.
 - Build responsive behavior mobile-first and avoid fixed dimensions that cause overflow.
 - Keep motion subtle and honor reduced-motion preferences when adding animation.
 - Use semantic landmarks and headings, keyboard-operable controls, visible focus states, descriptive labels, and useful image alternative text.

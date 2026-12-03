@@ -1,3 +1,4 @@
+import { Badge } from "@teopartesi/source-design-system";
 import { Cloud, Code2, Workflow, type LucideIcon } from "lucide-react";
 
 import { skills } from "@/lib/data";
@@ -27,7 +28,7 @@ export function SkillsSection() {
               className="rounded-lg border border-border bg-surface/60 p-6"
             >
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent-muted text-accent">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent-muted text-ink-accent">
                   <CategoryIcon
                     className="size-5"
                     strokeWidth={1.75}
@@ -40,12 +41,7 @@ export function SkillsSection() {
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-border bg-surface-muted px-3 py-1 text-sm text-foreground"
-                  >
-                    {skill}
-                  </span>
+                  <Badge key={skill}>{skill}</Badge>
                 ))}
               </div>
             </article>

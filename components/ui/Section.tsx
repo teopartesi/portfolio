@@ -18,7 +18,7 @@ export function Section({
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 sm:px-8">
         <div className="max-w-3xl">
           {eyebrow ? (
-            <p className="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-accent">
+            <p className="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-ink-accent">
               {eyebrow}
             </p>
           ) : null}

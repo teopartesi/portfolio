@@ -178,3 +178,7 @@ Le tag `latest` sert de référence simple pour les tests manuels.
 - Utiliser un reverse proxy pour gérer le trafic entrant.
 - Utiliser le tag de version Semantic Release comme référence immuable pour les
   déploiements automatisés.
+
+## Dépendance UI locale
+
+Le stage `deps` copie `vendor/` avant `npm ci` : le lockfile pointe vers l’archive locale du design system. Bun et Storybook ne sont pas requis pour construire ou exécuter le portfolio. Le contexte Docker exclut les sources de développement de la bibliothèque.

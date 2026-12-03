@@ -41,7 +41,7 @@ export function MobileNavigation() {
         <>
           <CloseOnDesktop open={open} close={close} />
           <PopoverButton
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-heading transition hover:border-accent/50 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none"
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-heading transition hover:border-accent/50 hover:text-ink-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none"
             aria-label={open ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}

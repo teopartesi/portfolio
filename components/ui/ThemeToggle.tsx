@@ -54,7 +54,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={handleToggle}
-      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-sm transition hover:border-accent/50 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:size-11"
+      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-sm transition hover:border-accent/50 hover:text-ink-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:size-11"
       aria-label="Basculer entre les thèmes clair et sombre"
       title="Changer de thème"
     >

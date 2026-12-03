@@ -70,3 +70,9 @@ Ce document présente les évolutions prévues pour améliorer l'infrastructure 
 - [x] Documenter Trivy et les procédures d’ajout d’Aikido, SonarQube et Semgrep dans [SECURITY.md](./SECURITY.md)
 - [ ] Documenter la procédure de restauration
 - [ ] Ajouter un guide de contribution
+
+## Design system — issue #86
+
+- [x] Porter les thèmes Figma dans un package React local, avec Storybook.
+- [x] Utiliser ses liens dans l’accueil et ses badges dans les sections projets, compétences et parcours.
+- [ ] Extraire la bibliothèque dans son dépôt dédié et automatiser sa publication npm.
