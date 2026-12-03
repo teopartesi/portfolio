@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BadgeCheck, Gauge, Lightbulb } from "lucide-react";
 
 import { profile } from "@/lib/data";
@@ -27,8 +28,12 @@ export function AboutSection() {
       id="about"
       eyebrow="À propos"
       title="Un profil entre développement web et culture infrastructure."
-      description={profile.summary}
     >
+      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+        <Image src="/images/profile.png" alt="Portrait de Téo Partesi" width={160} height={160}
+          sizes="160px" className="size-40 shrink-0 rounded-2xl object-cover" />
+        <p className="max-w-3xl text-xl leading-7 text-muted">{profile.summary}</p>
+      </div>
       <div className="grid gap-4 md:grid-cols-3">
         {aboutItems.map((item) => {
           const ItemIcon = item.icon;
@@ -38,7 +43,7 @@ export function AboutSection() {
               key={item.title}
               className="rounded-lg border border-border bg-surface-muted p-6 transition hover:border-accent/40 hover:bg-surface-hover"
             >
-              <span className="flex size-10 items-center justify-center rounded-lg border border-accent/20 bg-accent-muted text-accent">
+              <span className="flex size-10 items-center justify-center rounded-lg border border-accent/20 bg-accent-muted text-ink-accent">
                 <ItemIcon
                   className="size-5"
                   strokeWidth={1.75}

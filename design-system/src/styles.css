@@ -1,0 +1,43 @@
+:root, [data-ds-theme="light"] {
+  --ds-background: #faf7f2;
+  --ds-surface: #fffdfa;
+  --ds-foreground: #171412;
+  --ds-muted: #75675c;
+  --ds-accent: #fdba74;
+  --ds-on-accent: #0d0d0d;
+  --ds-accent-secondary: #8a4b25;
+  --ds-border: #e6dcd0;
+  --ds-accent-hover: #f5aa63;
+}
+:root.dark, [data-ds-theme="dark"] {
+  --ds-background: #0d0106;
+  --ds-surface: #1c171b;
+  --ds-foreground: #f5f0e8;
+  --ds-muted: #b8afb5;
+  --ds-accent: #7f7eff;
+  --ds-on-accent: #0d0106;
+  --ds-accent-secondary: #a9fbc3;
+  --ds-border: #a9fbc3;
+  --ds-accent-hover: #9291ff;
+}
+.ds-button {
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .5rem .75rem; min-height: 2.5rem;
+  border: 1px solid transparent; border-radius: 8px;
+  font: 600 1rem/1.25 Rokkitt, Georgia, serif;
+  text-decoration: none; cursor: pointer;
+}
+.ds-button--primary { background: var(--ds-accent); color: var(--ds-on-accent); }
+.ds-button--secondary { color: var(--ds-foreground); border-color: currentColor; background: transparent; }
+@media (hover: hover) {
+  .ds-button--primary:not(:disabled):hover { background: var(--ds-accent-hover); }
+  .ds-button--secondary:not(:disabled):hover { background: var(--ds-surface); }
+}
+.ds-button:focus-visible { outline: 2px solid var(--ds-foreground); outline-offset: 3px; }
+.ds-button:disabled { opacity: .45; cursor: not-allowed; }
+.ds-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  color: var(--ds-accent-secondary); border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  font: 500 .75rem/1rem Ubuntu, system-ui, sans-serif;
+}

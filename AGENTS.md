@@ -66,7 +66,7 @@ For Kubernetes changes, render or dry-run the manifests against an available clu
 - Keep `app/page.tsx` focused on section composition. Put reusable layout in `components/layout/`, page sections in `components/sections/`, and small shared primitives in `components/ui/`.
 - Keep portfolio copy and list data in `lib/data.ts` when it can remain separate from presentation.
 - Follow the existing named-export convention for components and the default export convention required by App Router entry points.
-- Reuse the existing dark visual language, cyan accent, spacing, and responsive patterns. Avoid adding a dependency for behavior that can be implemented clearly with the current stack.
+- Use the Figma light/dark tokens and shared Button, ButtonLink and Badge documented in docs/DESIGN_SYSTEM.md. Avoid adding a dependency for behavior that can be implemented clearly with the current stack.
 - Preserve semantic HTML, keyboard access, visible focus states, useful alternative text, and mobile layouts.
 - Keep changes scoped. Do not reformat or rewrite unrelated files.
 

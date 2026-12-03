@@ -1,61 +1,44 @@
 @import "tailwindcss";
+@import "@teopartesi/source-design-system/styles.css";
+@import "@fontsource/ubuntu/latin-500.css";
+@import "@fontsource/ubuntu/latin-700.css";
+
+@font-face {
+  font-family: Rokkitt;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/rokkitt/files/rokkitt-latin-wght-normal.woff2") format("woff2");
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --background: #fafafa;
-  --foreground: #27272a;
-  --heading: #09090b;
-  --muted: #52525b;
-  --subtle: #71717a;
-  --surface: #ffffff;
-  --surface-muted: rgba(24, 24, 27, 0.035);
-  --surface-hover: rgba(24, 24, 27, 0.075);
-  --border: rgba(24, 24, 27, 0.12);
-  --border-strong: rgba(24, 24, 27, 0.22);
-  --accent: #0e7490;
-  --accent-hover: #155e75;
-  --accent-muted: #cffafe;
-  --on-accent: #ffffff;
-  --shadow-accent: rgba(14, 116, 144, 0.18);
-  --shadow-overlay: rgba(24, 24, 27, 0.18);
-  --selection-background: rgba(8, 145, 178, 0.22);
-  --selection-foreground: #164e63;
-  --hero-background: radial-gradient(
-      circle at top left,
-      rgba(34, 211, 238, 0.14),
-      transparent 32%
-    ),
-    linear-gradient(135deg, rgba(250, 250, 250, 0.92), #f4f4f5 55%);
+  --background: var(--ds-background);
+  --foreground: var(--ds-foreground);
+  --heading: var(--ds-foreground);
+  --muted: var(--ds-muted);
+  --subtle: var(--ds-muted);
+  --surface: var(--ds-surface);
+  --surface-muted: var(--ds-surface);
+  --surface-hover: color-mix(in srgb, var(--ds-surface) 94%, var(--ds-foreground));
+  --border: var(--ds-border);
+  --border-strong: color-mix(in srgb, var(--ds-foreground) 45%, transparent);
+  --accent: var(--ds-accent);
+  --accent-hover: var(--ds-accent-hover);
+  --accent-muted: color-mix(in srgb, var(--ds-accent-secondary) 10%, var(--ds-surface));
+  --on-accent: var(--ds-on-accent);
+  --shadow-accent: color-mix(in srgb, var(--ds-foreground) 9%, transparent);
+  --shadow-overlay: rgb(0 0 0 / 18%);
+  --selection-background: var(--ds-accent);
+  --selection-foreground: var(--ds-on-accent);
+  --hero-background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--ds-accent) 9%, transparent), transparent 60%);
 }
 
 :root.dark {
   color-scheme: dark;
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --heading: #fafafa;
-  --muted: #a1a1aa;
-  --subtle: #71717a;
-  --surface: #18181b;
-  --surface-muted: rgba(255, 255, 255, 0.03);
-  --surface-hover: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --accent: #67e8f9;
-  --accent-hover: #a5f3fc;
-  --accent-muted: rgba(103, 232, 249, 0.1);
-  --on-accent: #09090b;
-  --shadow-accent: rgba(8, 51, 68, 0.4);
-  --shadow-overlay: rgba(0, 0, 0, 0.4);
-  --selection-background: rgba(103, 232, 249, 0.25);
-  --selection-foreground: #f8fafc;
-  --hero-background: radial-gradient(
-      circle at top left,
-      rgba(34, 211, 238, 0.16),
-      transparent 32%
-    ),
-    linear-gradient(135deg, rgba(24, 24, 27, 0.9), #09090b 55%);
+  --border: color-mix(in srgb, var(--ds-border) 20%, var(--ds-surface));
 }
 
 @theme inline {
@@ -70,6 +53,7 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-ink-accent: var(--ds-accent-secondary);
   --color-accent-hover: var(--accent-hover);
   --color-accent-muted: var(--accent-muted);
   --color-on-accent: var(--on-accent);
@@ -88,7 +72,7 @@ html {
 }
 
 body {
-  --font-sans-stack: Inter, ui-sans-serif, system-ui, -apple-system,
+  --font-sans-stack: Ubuntu, ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono-stack: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   background: var(--background);
@@ -107,4 +91,12 @@ body {
 
 a {
   text-decoration: none;
+}
+
+main p:not([class*="font-mono"]) {
+  font-family: Rokkitt, Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -27,7 +27,7 @@ export function Navbar() {
             <span className="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-heading">
               {profile.name}
             </span>
-            <span className="text-xs text-subtle transition-colors group-hover:text-accent">
+            <span className="text-xs text-subtle transition-colors group-hover:text-ink-accent">
               DevOps / DevWeb
             </span>
           </a>
@@ -80,7 +80,7 @@ export function Navbar() {
                     className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
                   >
                     {link.label}
-                    <Icon className="size-4 shrink-0 text-accent" aria-hidden="true"/>
+                    <Icon className="size-4 shrink-0 text-ink-accent" aria-hidden="true"/>
                     <span className="sr-only"> (nouvel onglet)</span>
                   </a>
                   )

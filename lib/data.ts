@@ -87,6 +87,13 @@ export const projects = [
   },
   {
     title: "🔄 Pipeline de release versionnée",
+    release: {
+      version: "1.9.3",
+      date: "2026-11-17",
+      label: "17 novembre 2026",
+      steps: ["Validation et smoke test Docker", "Publication de l’image", "Déploiements VPS et Azure"],
+      href: "https://github.com/teopartesi/portfolio/actions/runs/44115252828",
+    },
     description:
       "Déclenché manuellement depuis main, le workflow valide le code, calcule la version sémantique, crée la GitHub Release, publie l'image sur GHCR puis lance le déploiement.",
     tags: ["GitHub Actions", "Semantic Release", "GHCR"],

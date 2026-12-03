@@ -1,4 +1,4 @@
-import { ArrowDown, MessageCircle } from "lucide-react";
+import { ButtonLink } from "@teopartesi/source-design-system";
 
 import { profile } from "@/lib/data";
 
@@ -8,38 +8,18 @@ export function HeroSection() {
       <div className="hero-background absolute inset-0 -z-10" />
       <div className="mx-auto grid min-h-[calc(100svh-73px)] max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-3xl">
-          <p className="mb-5 font-mono text-sm uppercase tracking-[0.24em] text-accent">
+          <p className="mb-5 font-mono text-sm uppercase tracking-[0.24em] text-ink-accent">
             {profile.role}
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-heading sm:text-6xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-heading sm:text-5xl">
             Construire, automatiser et déployer des expériences web fiables.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-foreground">
+          <p className="mt-6 max-w-2xl text-xl leading-7 text-foreground">
             {profile.tagline}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#projects"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-on-accent transition hover:bg-accent-hover"
-            >
-              Voir les projets
-              <ArrowDown
-                className="size-4 shrink-0"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </a>
-            <a
-              href="#experience"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border-strong px-6 text-sm font-semibold text-heading transition hover:border-accent/50 hover:bg-surface-hover"
-            >
-              Voir mon parcours
-              <MessageCircle
-                className="size-4 shrink-0 text-accent"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </a>
+            <ButtonLink href="#projects">Voir mes projets</ButtonLink>
+            <ButtonLink href="#experience" variant="secondary">Voir mon parcours</ButtonLink>
           </div>
         </div>
 

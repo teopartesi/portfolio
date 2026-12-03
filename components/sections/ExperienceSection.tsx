@@ -1,3 +1,4 @@
+import { Badge } from "@teopartesi/source-design-system";
 import { CalendarDays } from "lucide-react";
 
 import { experience } from "@/lib/data";
@@ -26,7 +27,7 @@ export function ExperienceSection() {
               <div className="flex min-w-0 flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-mono text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+                    <p className="font-mono text-sm font-semibold uppercase tracking-[0.16em] text-ink-accent">
                       {item.organization}
                     </p>
                     <span className="max-w-full wrap-break-word rounded-full border border-border bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground">
@@ -38,7 +39,7 @@ export function ExperienceSection() {
                   </h3>
                 </div>
 
-                <p className="flex max-w-full items-center gap-2 wrap-break-words rounded-full border border-accent/20 bg-accent-muted px-3 py-1.5 font-mono text-xs text-accent md:w-fit md:shrink-0">
+                <p className="flex max-w-full items-center gap-2 wrap-break-words rounded-full border border-accent/20 bg-accent-muted px-3 py-1.5 font-mono text-xs text-ink-accent md:w-fit md:shrink-0">
                   <CalendarDays
                     className="size-3.5 shrink-0"
                     strokeWidth={1.75}
@@ -71,11 +72,8 @@ export function ExperienceSection() {
                   className="mt-6 flex flex-wrap gap-2"
                 >
                   {item.technologies.map((technology) => (
-                    <li
-                      key={technology}
-                      className="max-w-full wrap-break-words rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground"
-                    >
-                      {technology}
+                    <li key={technology}>
+                      <Badge>{technology}</Badge>
                     </li>
                   ))}
                 </ul>

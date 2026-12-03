@@ -1,0 +1,7 @@
+{
+  "name":"@teopartesi/source-design-system","version":"0.1.0","type":"module","files":["dist"],"sideEffects":["**/*.css"],
+  "exports":{".":{"types":"./dist/index.d.ts","import":"./dist/index.js"},"./styles.css":"./dist/styles.css"},
+  "scripts":{"build":"vite build && tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css","test":"bun run build && node --test tests/*.test.mjs","storybook":"storybook dev -p 6006","build-storybook":"storybook build --disable-telemetry"},
+  "peerDependencies":{"react":"^19.0.0","react-dom":"^19.0.0"},
+  "devDependencies":{"react":"19.3.1","react-dom":"19.3.1","@types/react":"^19","@types/react-dom":"^19","typescript":"^5.9.0","vite":"^7.0.0","storybook":"^10.0.0","@storybook/react-vite":"^10.0.0"}
+}

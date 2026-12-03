@@ -147,6 +147,10 @@ ce conteneur pour libérer le port. Le fichier
 | [`Dockerfile`](./Dockerfile) | Construction de l'image de production |
 | [`docs/`](./docs/) | Guides d'exploitation et roadmap |
 
+## Design system du portfolio
+
+Les maquettes Figma et le package React partagent les mêmes thèmes, boutons et badges. La bibliothèque se développe dans `design-system/` avec Bun et Storybook. Le site installe une archive locale versionnée avec `npm ci` et garde son environnement Next.js habituel. Le [guide de contribution au design system](./docs/DESIGN_SYSTEM.md) explique quand modifier Figma, comment vérifier un composant et comment le livrer au portfolio.
+
 ## 📚 Documentation
 
 | Guide | Pour retrouver… |
@@ -157,6 +161,7 @@ ce conteneur pour libérer le port. Le fichier
 | [Docker](./docs/DOCKER.md) | Image, conteneurs et commandes utiles |
 | [Traefik](./docs/TRAEFIK.md) | Reverse proxy, routage et HTTPS |
 | [Ansible](./infra/ansible/README.md) | Organisation et utilisation des playbooks |
+| [Design system Figma](./docs/DESIGN_SYSTEM.md) | Maquettes, thèmes et contrat du premier composant React |
 | [Roadmap](./docs/ROADMAP.md) | Évolutions envisagées |
 | [Changelog](./CHANGELOG.md) | Historique des versions généré par Semantic Release |
 
