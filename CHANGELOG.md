@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/teopartesi/portfolio/compare/v2.0.0...v2.0.1) (2026-12-04)
+
+
+### 💄 Add or update the UI and style files
+
+* **data:** Update informations in data file ([b142d31](https://github.com/teopartesi/portfolio/commit/b142d318b0d1c94ef85ac9cfab79e526ba95687e))
+
 # [2.0.0](https://github.com/teopartesi/portfolio/compare/v1.10.0...v2.0.0) (2026-12-04)
 
 
