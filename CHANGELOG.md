@@ -1,3 +1,20 @@
+# [1.10.0](https://github.com/teopartesi/portfolio/compare/v1.9.3...v1.10.0) (2026-12-04)
+
+
+### ✨ Introduce new features
+
+* Integrate the Figma design system into the portfolio ([#86](https://github.com/teopartesi/portfolio/issues/86)) ([203fbf1](https://github.com/teopartesi/portfolio/commit/203fbf1a502a559c4b8ad2e903f4c2213793a6d7))
+
+
+### ⬆️ Upgrade dependencies
+
+* **npm:** Upgrade dependencies and package-lock.json fils ([545d2d1](https://github.com/teopartesi/portfolio/commit/545d2d16923c84bc3ec2ba344dd2a435ab025ef6))
+
+
+### 🐛 Fix a bug
+
+* **docker:** Upgrade BusyBox packages in the runtime image ([8412491](https://github.com/teopartesi/portfolio/commit/84124915e692f5282e54240afd7dcc2410266f6a))
+
 ## [1.9.3](https://github.com/teopartesi/portfolio/compare/v1.9.2...v1.9.3) (2026-11-17)
 
 
