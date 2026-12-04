@@ -1,3 +1,10 @@
+# [2.0.0](https://github.com/teopartesi/portfolio/compare/v1.10.0...v2.0.0) (2026-12-04)
+
+
+### 💥 Introduce breaking changes
+
+* **design-system:** Replace the portfolio theme with the Figma design system ([066cc1b](https://github.com/teopartesi/portfolio/commit/066cc1b5401fc0180e15969a11f2bfaa436afa40))
+
 # [1.10.0](https://github.com/teopartesi/portfolio/compare/v1.9.3...v1.10.0) (2026-12-04)
 
 
