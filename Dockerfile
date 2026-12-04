@@ -16,7 +16,9 @@ COPY . .
 RUN npm run build
 
 FROM base AS runner
-RUN apk upgrade --no-cache libcrypto3 libssl3 \
+RUN apk add --no-cache --upgrade \
+        'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+        libcrypto3 libssl3 \
     && rm -rf /usr/local/lib/node_modules/npm \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx
 
