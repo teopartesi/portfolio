@@ -4,7 +4,7 @@
 
 This repository contains a French, single-page portfolio built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS 4. It is packaged as a standalone Node.js application in a multi-stage Docker image.
 
-The current production path is GitHub Actions -> GHCR -> a Scaleway VPS -> Docker Compose -> Traefik. The manifests in `k8s/` describe a future k3s target; do not treat them as the active production deployment unless the deployment documentation and workflow are changed accordingly.
+The current production path is GitHub Actions -> GHCR -> a OVH VPS -> Docker Compose -> Traefik. The manifests in `k8s/` describe a future k3s target; do not treat them as the active production deployment unless the deployment documentation and workflow are changed accordingly.
 
 Before changing Next.js code, read the relevant version-matched documentation in `node_modules/next/dist/docs/`. Do not rely on framework behavior remembered from older Next.js versions.
 

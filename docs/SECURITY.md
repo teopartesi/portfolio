@@ -20,7 +20,7 @@ pas la configuration du scanner. Une intégration SaaS peut également être
 active sans fichier dans le dépôt : vérifier le tableau de bord et les checks
 d'une PR avant de conclure qu'elle est inactive.
 
-La production reste Docker Compose et Traefik sur Scaleway, avec une seconde
+La production reste Docker Compose et Traefik sur OVH, avec une seconde
 cible Azure Container Apps pour le lab. Kubernetes/k3s reste prévu. Aucun
 scanner supplémentaire n'a besoin d'être installé sur le VPS pour analyser le
 dépôt dans GitHub Actions.

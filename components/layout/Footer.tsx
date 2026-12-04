@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="border-t border-border py-8">
       <div className="mx-auto grid max-w-6xl gap-5 px-5 text-sm text-subtle sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <p className="text-center lg:text-left">
-          © 2026 {profile.name}. Déployé sur Scaleway.
+          © 2026 {profile.name}. Déployé sur OVH.
         </p>
         <nav
           aria-label="Liens de contact"

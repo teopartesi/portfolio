@@ -160,7 +160,7 @@ export function createSocialImage() {
             position: "relative",
           }}
         >
-          Next.js&nbsp;&nbsp;·&nbsp;&nbsp;Docker&nbsp;&nbsp;·&nbsp;&nbsp;CI/CD&nbsp;&nbsp;·&nbsp;&nbsp;Scaleway
+          Next.js&nbsp;&nbsp;·&nbsp;&nbsp;Docker&nbsp;&nbsp;·&nbsp;&nbsp;CI/CD&nbsp;&nbsp;·&nbsp;&nbsp;OVH
         </div>
       </div>
     ),

@@ -7,7 +7,7 @@
 **DevOps · Développement web · Cloud**
 
 Mon portfolio et mon projet de pratique DevOps : une application Next.js,
-conteneurisée et déployée sur Scaleway et Azure Container Apps.
+conteneurisée et déployée sur OVH et Azure Container Apps.
 
 [🌐 Voir le portfolio](https://teopartesi.fr/) · [🚀 Démarrer en local](#-démarrer-en-local) · [📚 Documentation](#-documentation) · [👔 LinkedIn](https://www.linkedin.com/in/t%C3%A9o-partesi/)
 
@@ -54,7 +54,7 @@ conteneurisée et déployée sur Scaleway et Azure Container Apps.
 
 | Cible | Rôle | Déploiement |
 | --- | --- | --- |
-| **VPS Scaleway** | Production : [teopartesi.fr](https://teopartesi.fr/) | Environnement GitHub `portfolio-prod`, runner auto-hébergé, Docker Compose et Traefik |
+| **VPS OVH** | Production : [teopartesi.fr](https://teopartesi.fr/) | Environnement GitHub `portfolio-prod`, runner auto-hébergé, Docker Compose et Traefik |
 | **Azure Container Apps** | Lab cloud | Environnement GitHub `azure-lab`, authentification OIDC et mise à jour de l'image de la Container App |
 | **Kubernetes / k3s** | Cible d'apprentissage prévue | Manifests dans [`k8s/`](./k8s/), hors du pipeline actif |
 
@@ -156,7 +156,7 @@ Les maquettes Figma et le package React partagent les mêmes thèmes, boutons et
 | Guide | Pour retrouver… |
 | --- | --- |
 | [Déploiement](./docs/DEPLOYMENT.md) | Pipeline, environnements, OIDC, révisions Azure, vérifications et rollback |
-| [Infrastructure](./docs/INFRASTRUCTURE.md) | Architecture Scaleway / Azure, réseau et cible k3s |
+| [Infrastructure](./docs/INFRASTRUCTURE.md) | Architecture OVH / Azure, réseau et cible k3s |
 | [Sécurité et scans](./docs/SECURITY.md) | Trivy, ajout d’Aikido, SonarQube et Semgrep, secrets et contrôles bloquants |
 | [Docker](./docs/DOCKER.md) | Image, conteneurs et commandes utiles |
 | [Traefik](./docs/TRAEFIK.md) | Reverse proxy, routage et HTTPS |

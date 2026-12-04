@@ -6,7 +6,7 @@ Ce dossier contient la configuration Ansible utilisée pour automatiser progress
 
 Ansible permettra notamment de :
 
-* préparer la VPS Scaleway ;
+* préparer la VPS OVH ;
 * installer et configurer Docker ;
 * créer les dossiers nécessaires dans `/opt/docker` ;
 * créer les réseaux Docker ;
@@ -22,7 +22,7 @@ Control node
     │
     │ Ansible + SSH
     ▼
-VPS Scaleway
+VPS OVH
 Managed node
     │
     ▼

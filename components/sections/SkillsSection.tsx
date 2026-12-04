@@ -16,7 +16,7 @@ export function SkillsSection() {
       id="skills"
       eyebrow="Compétences"
       title="Une stack orientée produit, automatisation et déploiement."
-      description="Un socle utilisé sur ce portfolio, de l'interface Next.js jusqu'à la livraison versionnée sur la VM Scaleway."
+      description="Un socle utilisé sur ce portfolio, de l'interface Next.js jusqu'à la livraison versionnée sur la VM OVH."
     >
       <div className="grid gap-4 lg:grid-cols-3">
         {skills.map((group) => {

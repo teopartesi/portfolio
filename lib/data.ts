@@ -16,7 +16,7 @@ export const profile = {
   tagline:
     "Je conçois des interfaces web propres et des environnements cloud fiables, avec une approche orientée automatisation, qualité et déploiements versionnés.",
   summary:
-  "Ce portfolio est aussi mon terrain de pratique DevOps : une application Next.js conteneurisée, avec une chaîne CI/CD GitHub Actions pour les contrôles, les releases et les déploiements. Elle est hébergée sur un VPS Scaleway derrière Traefik et également déployée sur Azure Container Apps dans un environnement de lab. J’utilise Ansible pour automatiser la préparation et la configuration de l’infrastructure.",
+  "Ce portfolio est aussi mon terrain de pratique DevOps : une application Next.js conteneurisée, avec une chaîne CI/CD GitHub Actions pour les contrôles, les releases et les déploiements. Elle est hébergée sur un VPS OVH derrière Traefik et également déployée sur Azure Container Apps dans un environnement de lab. J’utilise Ansible pour automatiser la préparation et la configuration de l’infrastructure.",
 };
 
 export const navigation = [
@@ -44,7 +44,7 @@ export const skills = [
   {
     category: "Cloud & Infra",
     items: [
-      "☁️ Scaleway",
+      "☁️ OVH",
       "☁️ Azure Container Apps",
       "🏗️ OpenStack",
       "🧱 Terraform — notions",
@@ -109,10 +109,10 @@ export const projects = [
     ],
   },
   {
-    title: "☁️ Infrastructure Scaleway automatisée",
+    title: "☁️ Infrastructure OVH automatisée",
     description:
       "La VM Ubuntu exécute Docker Compose derrière Traefik et Let's Encrypt. Des playbooks Ansible versionnés rendent sa préparation, son audit et ses déploiements reproductibles.",
-    tags: ["Scaleway", "Ansible", "Docker Compose", "Traefik"],
+    tags: ["OVH", "Ansible", "Docker Compose", "Traefik"],
     links: [
       {
         label: "🤖 Voir les playbooks",
@@ -155,7 +155,7 @@ export const experience = [
     organization: "AUBAY SOLUTEC",
     role: "Ingénieur consultant — contribution DevOps au projet Kairos",
     summary:
-      "Contribution au projet interne Kairos, une application de visualisation de la présence et des disponibilités dans les bureaux commerciaux. Je prends en charge la mise en place de la chaîne CI/CD et le déploiement de l’environnement de démonstration.",
+      "Contribution au projet interne Kairos, une application de visualisation de la présence et des disponibilités dans les bureaux commerciaux. Je prends en charge la mise en place de la chaîne CI/CD.",
     highlights: [
       "⚡ Mise en place de la CI pour construire et tester les composants Front-End et Back-End.",
       "🐳 Conteneurisation de l’application et orchestration des services avec Docker Compose.",

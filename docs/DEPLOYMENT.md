@@ -4,7 +4,7 @@ Ce document décrit la stratégie de déploiement du portfolio.
 
 Le pipeline de release déploie la même image GHCR versionnée vers deux cibles :
 
-- le VPS Scaleway avec Docker Compose + Traefik, qui sert `teopartesi.fr` ;
+- le VPS OVH avec Docker Compose + Traefik, qui sert `teopartesi.fr` ;
 - Azure Container Apps, dans le lab associé à l'environnement GitHub `azure-lab`.
 
 Kubernetes/k3s reste une cible d'apprentissage en préparation, hors du pipeline actif.
@@ -15,7 +15,7 @@ Kubernetes/k3s reste une cible d'apprentissage en préparation, hors du pipeline
 
 | Cible | Accès à l'application | Exécution |
 |-------|------------------------|-----------|
-| VPS Scaleway (production) | `teopartesi.fr`, DNS vers `51.159.24.182`, HTTPS Traefik | Docker Compose, réseau `proxy`, Next.js sur le port interne `3000` |
+| VPS OVH (production) | `teopartesi.fr`, DNS vers `51.159.24.182`, HTTPS Traefik | Docker Compose, réseau `proxy`, Next.js sur le port interne `3000` |
 | Azure Container Apps (lab) | FQDN de la Container App, ingress HTTP/HTTPS Azure avec port cible `3000` | Révision de `ca-portfolio-lab-hello` utilisant l'image GHCR |
 | Kubernetes/k3s (prévu) | Ingress Kubernetes à configurer | Manifests `k8s/`, pas de déploiement automatique actuel |
 
@@ -27,7 +27,7 @@ Voir [INFRASTRUCTURE.md](./INFRASTRUCTURE.md) pour les responsabilités de chaqu
 
 ### VPS
 
-- Provider : Scaleway
+- Provider : OVH
 - OS : Ubuntu 24.04 LTS
 - Docker Engine
 - Docker Compose
@@ -490,7 +490,7 @@ Un retour d'image/révision ne restaure pas la configuration globale de l'app
 (ingress, secrets, identifiants de registre). Conserver aussi les anciennes
 images GHCR, car une révision conservée peut devoir les télécharger à nouveau.
 
-### VPS Scaleway
+### VPS OVH
 
 Sur le VPS, modifier seulement `IMAGE_TAG` dans
 `/opt/docker/compose/portfolio/.env` pour y mettre la version stable sans `v`,

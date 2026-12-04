@@ -4,7 +4,7 @@ Ce document décrit l'infrastructure utilisée pour héberger le portfolio.
 
 | Cible | Statut | Exécution | Accès |
 |-------|--------|-----------|-------|
-| VPS Scaleway | Production, déploiement actif | Docker Compose + Traefik | `https://teopartesi.fr` |
+| VPS OVH | Production, déploiement actif | Docker Compose + Traefik | `https://teopartesi.fr` |
 | Azure Container Apps | Lab, déploiement actif via `azure-lab` | Container App et révisions managées | FQDN de la Container App |
 | Kubernetes/k3s | Préparation, hors pipeline actif | Manifests dans `k8s/` | Ingress à configurer |
 
@@ -33,7 +33,7 @@ bloque sa promotion. Un échec ou un rollback sur une cible n'annule pas l'autre
 
 ## Architecture active Docker/Traefik
 
-Le DNS Scaleway de `teopartesi.fr` pointe vers `51.159.24.182`. Traefik reçoit
+Le DNS OVH de `teopartesi.fr` pointe vers `51.159.24.182`. Traefik reçoit
 le trafic HTTP/HTTPS sur le VPS Ubuntu et le transmet au conteneur Next.js sur
 le port `3000`, via le réseau Docker `proxy`.
 
@@ -103,7 +103,7 @@ vers la nouvelle révision prête. Les commandes et vérifications sont dans
 
 ### Fournisseur
 
-- Scaleway
+- OVH
 
 ### Configuration
 
@@ -113,7 +113,7 @@ vers la nouvelle révision prête. Les commandes et vérifications sont dans
 
 ### Rôle
 
-La VM Scaleway sert de cible pour :
+La VM OVH sert de cible pour :
 
 - l'apprentissage du déploiement Docker/Traefik ;
 - la préparation d'un cluster k3s ;
@@ -135,7 +135,7 @@ proxy
 
 ## Kubernetes/k3s (prévu)
 
-La cible envisagée reste le VPS Scaleway : k3s hébergerait le namespace
+La cible envisagée reste le VPS OVH : k3s hébergerait le namespace
 `portfolio`, avec un Ingress vers le Service puis les Pods du Deployment.
 Cette cible ne fait pas partie des jobs de déploiement actuels.
 
@@ -202,7 +202,7 @@ n'est pas requis par les déploiements Docker Compose ou Container Apps actuels.
 - Kubernetes / k3s (prévu)
 - Next.js
 - Let's Encrypt
-- Scaleway
+- OVH
 
 ---
 

@@ -36,7 +36,7 @@ export function HeroSection() {
 ✓  registry: ghcr.io
 
 deploy:
-✓  target: scaleway-vps
+✓  target: ovh-vps
 ✓  runtime: docker-compose + traefik
 ✓  status: production`}</code>
           </pre>
