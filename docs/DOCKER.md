@@ -25,7 +25,7 @@ depuis la branche `main`.
 
 Le Dockerfile utilise une stratégie **multi-stage build**.
 
-L'image de base `node:24.18.0-alpine` est épinglée directement dans le premier
+La version de l'image Node Alpine est épinglée directement dans le premier
 `FROM`. Cette forme permet à Dependabot de détecter sa version : les images
 référencées via un `ARG` ne sont pas mises à jour par l'écosystème Docker de
 Dependabot. Les autres stages héritent tous de ce stage `base`.
@@ -40,8 +40,10 @@ Cette approche permet de réduire la taille finale de l'image tout en amélioran
 
 L'application Next.js utilise `output: "standalone"` afin de produire une image de production plus légère.
 
-Le stage final `runner` met à jour les paquets Alpine `libcrypto3` et
-`libssl3` pour intégrer les correctifs OpenSSL disponibles. Il retire npm et
+Le stage final `runner` exige au moins la révision Alpine `1.37.0-r32` pour
+`busybox`, `busybox-binsh` et `ssl_client` (CVE-2026-140044). Si le miroir
+ne propose pas de version corrigée, la construction échoue. Le stage met aussi
+à jour `libcrypto3` et `libssl3` pour intégrer les correctifs OpenSSL. Il retire npm et
 npx, car le conteneur démarre directement avec `node server.js`. npm reste
 disponible dans les stages `deps` et `builder` pour installer et compiler
 l'application. Cette séparation retire de l'image de production les
