@@ -1,5 +1,7 @@
 # 🐳 Docker
 
+Chromium et les polices DejaVu sont installés dans l’étape de construction pour générer les CV. Seuls les PDF générés sont copiés avec les autres ressources publiques dans l’image finale.
+
 Ce document décrit comment le portfolio est conteneurisé avec Docker et comment gérer son cycle de vie en production.
 
 ---

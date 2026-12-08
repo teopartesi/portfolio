@@ -11,6 +11,8 @@ COPY vendor/ ./vendor/
 RUN npm ci
 
 FROM base AS builder
+RUN apk add --no-cache chromium font-dejavu
+ENV CHROME_BIN=/usr/bin/chromium
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

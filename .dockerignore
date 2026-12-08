@@ -23,3 +23,5 @@ next-env.d.ts
 # Le consommateur installe l’archive versionnée de vendor/.
 design-system
 .worktrees
+
+public/cv-downloads
