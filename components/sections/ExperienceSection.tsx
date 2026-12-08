@@ -27,10 +27,10 @@ export function ExperienceSection() {
               <div className="flex min-w-0 flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-mono text-sm font-semibold uppercase tracking-[0.16em] text-ink-accent">
+                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.16em] text-ink-accent">
                       {item.organization}
                     </p>
-                    <span className="max-w-full wrap-break-word rounded-full border border-border bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground">
+                    <span className="max-w-full wrap-break-word rounded-full border border-border bg-surface-muted px-2.5 py-1 font-sans text-xs font-medium text-foreground">
                       {item.type}
                     </span>
                   </div>
@@ -39,7 +39,7 @@ export function ExperienceSection() {
                   </h3>
                 </div>
 
-                <p className="flex max-w-full items-center gap-2 wrap-break-words rounded-full border border-accent/20 bg-accent-muted px-3 py-1.5 font-mono text-xs text-ink-accent md:w-fit md:shrink-0">
+                <p className="flex max-w-full items-center gap-2 wrap-break-words rounded-full border border-accent/20 bg-accent-muted px-3 py-1.5 font-sans text-xs text-ink-accent md:w-fit md:shrink-0">
                   <CalendarDays
                     className="size-3.5 shrink-0"
                     strokeWidth={1.75}
