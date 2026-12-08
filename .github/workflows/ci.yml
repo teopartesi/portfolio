@@ -116,15 +116,15 @@ jobs:
         run: |
           docker run --detach --publish 3000:3000 --name portfolio portfolio:${{ github.sha }}
 
-          for attempt in {1..30}; do
-            if curl --fail --silent http://localhost:3000 > /dev/null; then
-              docker stop portfolio
-              exit 0
-            fi
+          trap 'docker logs portfolio; docker stop portfolio >/dev/null' EXIT
+          curl --retry 30 --retry-connrefused --retry-delay 1 --fail --silent \
+            http://localhost:3000/ --output home.html
+          grep -Fq 'href="/cv"' home.html
 
-            sleep 1
+          for variant in clair pro; do
+            pdf="/cv-downloads/Teo-Partesi-${variant}.pdf"
+            curl --fail --silent "http://localhost:3000/cv?version=${variant}" --output cv.html
+            grep -Fq "href=\"$pdf\"" cv.html
+            curl --fail --silent "http://localhost:3000${pdf}" --output cv.pdf
+            test "$(head -c 5 cv.pdf)" = '%PDF-'
           done
-
-          docker logs portfolio
-          docker stop portfolio
-          exit 1
