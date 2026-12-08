@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border py-8">
       <div className="mx-auto grid max-w-6xl gap-5 px-5 text-sm text-subtle sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-        <p className="text-center lg:text-left">
+        <p className="type-label-badge text-center lg:text-left">
           © 2026 {profile.name}. Déployé sur OVH.
         </p>
         <nav
@@ -40,7 +40,7 @@ export function Footer() {
             );
           })}
         </nav>
-        <p className="text-center font-sans text-xs uppercase tracking-[0.2em] lg:justify-self-end lg:text-right">
+        <p className="text-center type-label-badge uppercase lg:justify-self-end lg:text-right">
           Next.js · GitHub Actions · Docker
         </p>
       </div>

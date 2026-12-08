@@ -47,9 +47,14 @@ export function CvDocument({ variant, portrait = "/images/profile.png" }: CvDocu
             <p>{item.summary}</p>
             <ul>
               {item.highlights.slice(0, 2).map(point => <li key={point}>{plainText(point)}</li>)}
+              {item.aiUsage && <li>{item.aiUsage}</li>}
             </ul>
           </section>
         ))}
+      </section>
+      <section>
+        <h2>Projet personnel · {plainText(cv.personalProject.title)}</h2>
+        <p>{cv.personalProject.description}</p>
       </section>
       <section>
         <h2>Compétences techniques</h2>
@@ -69,6 +74,7 @@ export function CvDocument({ variant, portrait = "/images/profile.png" }: CvDocu
           <span>{cv.education.period}</span>
         </div>
         <p>{cv.education.detail}</p>
+        <p>{cv.education.project}</p>
         <p>{cv.languages}</p>
       </section>
     </article>

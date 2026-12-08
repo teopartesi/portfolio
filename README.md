@@ -29,9 +29,11 @@ conteneurisée et déployée sur OVH et Azure Container Apps.
 
 ## CV téléchargeable
 
-Depuis l’accueil, **Consulter mon CV** ouvre `/cv`. Choisir **Clair** (sans photo) ou **Pro** (avec photo), puis **Télécharger le PDF**. Les deux versions reprennent le profil, les compétences, la formation et les expériences de `lib/data.ts`. Par défaut, une nouvelle expérience apparaît avec ses deux premières réalisations. Utiliser `includeInCv: false` pour la réserver au portfolio.
+Depuis l’accueil, **Consulter mon CV** ouvre `/cv`. Choisir **Clair** (sans photo) ou **Pro** (avec photo), puis **Télécharger le PDF**. Les deux versions reprennent le profil, les compétences, le projet personnel, la formation et les expériences de `lib/data.ts`. Pour chaque expérience, le CV affiche les deux premières réalisations et le champ facultatif `aiUsage`. Utiliser `includeInCv: false` pour réserver la fiche détaillée au portfolio.
 
 La commande `npm run cv:pdf` régénère les PDF A4 à partir du même composant que l’aperçu HTML. Elle s’exécute avant `npm run dev` et `npm run build`. En développement, la relancer après une modification du contenu pour rafraîchir les téléchargements. Installer Google Chrome localement ou définir `CHROME_BIN` avec le chemin vers Chromium. Les fichiers générés dans `public/cv-downloads/` sont exclus de Git. La CI les rend disponibles dans l’artefact **cv-pdf**.
+
+Sur macOS, les messages Chrome `task_policy_set TASK_CATEGORY_POLICY` et `TASK_SUPPRESSION_POLICY` avec `invalid argument (4)` sont filtrés après une génération réussie. En cas d’échec de Chrome ou de PDF invalide, tous les diagnostics sont affichés. Ce filtrage ne concerne pas les diagnostics React ou Next.js.
 
 ## 🧰 Stack technique
 
@@ -156,6 +158,8 @@ ce conteneur pour libérer le port. Le fichier
 ## Design system du portfolio
 
 Les maquettes Figma et le package React partagent les mêmes thèmes, boutons et badges. La bibliothèque se développe dans `design-system/` avec Bun et Storybook. Le site installe une archive locale versionnée avec `npm ci` et garde son environnement Next.js habituel. Le [guide de contribution au design system](./docs/DESIGN_SYSTEM.md) explique quand modifier Figma, comment vérifier un composant et comment le livrer au portfolio.
+
+La page du portfolio utilise les six styles typographiques Figma comme base, communs au mobile et au desktop : titres Ubuntu, textes et liens Rokkitt. Pour améliorer la lisibilité, les descriptions, les textes détaillés et les listes utilisent Rokkitt en 18/28 px. Le rôle d’accueil est en Ubuntu 18/28 px, et les libellés des quatre sections en Ubuntu 16/24 px. Les utilitaires `type-*` dans `app/globals.css` portent les styles partagés ; les deux CV conservent leur mise en page et leur typographie propres.
 
 ## 📚 Documentation
 

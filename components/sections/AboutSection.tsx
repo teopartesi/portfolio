@@ -30,9 +30,9 @@ export function AboutSection() {
       title="Un profil entre développement web et culture infrastructure."
     >
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-        <Image src="/images/profile.png" alt="Portrait de Téo Partesi" width={160} height={160}
+        <Image src="/images/real_profile.png" alt="Portrait de Téo Partesi" width={160} height={160}
           sizes="160px" className="size-40 shrink-0 rounded-2xl object-cover" />
-        <p className="max-w-3xl text-xl leading-7 text-muted">{profile.summary}</p>
+        <p className="max-w-3xl type-body-intro text-muted">{profile.summary}</p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         {aboutItems.map((item) => {
@@ -50,10 +50,10 @@ export function AboutSection() {
                   aria-hidden="true"
                 />
               </span>
-              <h3 className="mt-5 text-lg font-semibold text-heading">
+              <h3 className="mt-5 type-label-button text-heading">
                 {item.title}
               </h3>
-              <p className="mt-3 leading-7 text-muted">{item.text}</p>
+              <p className="mt-3 type-body-reading text-muted">{item.text}</p>
             </article>
           );
         })}

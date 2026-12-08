@@ -19,20 +19,20 @@ export function ProjectsSection() {
             className="flex min-h-64 flex-col justify-between rounded-lg border border-border bg-surface-muted p-6 transition hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-hover"
           >
             <div>
-              <h3 className="text-xl font-semibold text-heading">
+              <h3 className="type-heading-card text-heading">
                 {project.title}
               </h3>
-              <p className="mt-4 leading-7 text-muted">
+              <p className="mt-4 type-body-reading text-muted">
                 {project.description}
               </p>
             </div>
-            {project.release && (
+            {"release" in project && project.release && (
               <div className="mt-5 rounded-lg border-l-2 border-ink-accent bg-surface px-4 py-3">
-                <a href={project.release.href} className="font-semibold text-ink-accent underline-offset-4 hover:underline focus-visible:outline-2">
+                <a href={project.release.href} className="type-body-reading text-ink-accent underline-offset-4 hover:underline focus-visible:outline-2">
                   Release {project.release.version} ↗
                 </a>
-                <time dateTime={project.release.date} className="ml-3 text-xs text-muted">{project.release.label}</time>
-                <ul className="mt-2 space-y-1 text-sm text-foreground">
+                <time dateTime={project.release.date} className="ml-3 type-body-reading text-muted">{project.release.label}</time>
+                <ul className="mt-2 space-y-1 type-body-reading text-foreground">
                   {project.release.steps.map((step) => <li key={step}><span aria-hidden="true">✓ </span>{step}</li>)}
                 </ul>
               </div>
@@ -50,7 +50,7 @@ export function ProjectsSection() {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-ink-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="inline-flex items-center gap-1.5 type-label-button text-foreground transition hover:text-ink-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     {link.label}
                     <ExternalLink

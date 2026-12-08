@@ -18,15 +18,15 @@ export function Section({
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 sm:px-8">
         <div className="max-w-3xl">
           {eyebrow ? (
-            <p className="mb-3 font-sans text-sm uppercase tracking-[0.2em] text-ink-accent">
+            <p className="mb-3 font-sans text-base/6 font-medium uppercase text-ink-accent">
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
+          <h2 className="type-heading-card text-heading">
             {title}
           </h2>
           {description ? (
-            <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
+            <p className="mt-4 type-body-reading text-muted">
               {description}
             </p>
           ) : null}

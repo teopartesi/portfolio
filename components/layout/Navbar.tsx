@@ -24,10 +24,10 @@ export function Navbar() {
           className="flex items-center justify-between gap-2 md:gap-6"
         >
           <a href="" className="group flex shrink-0 flex-col">
-            <span className="font-sans text-sm font-semibold uppercase tracking-[0.22em] text-heading">
+            <span className="type-heading-card text-heading">
               {profile.name}
             </span>
-            <span className="text-xs text-subtle transition-colors group-hover:text-ink-accent">
+            <span className="type-body-default text-subtle transition-colors group-hover:text-ink-accent">
               DevOps / DevWeb
             </span>
           </a>
@@ -37,7 +37,7 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-4 py-2 text-sm text-muted transition hover:bg-surface-hover hover:text-heading"
+                className="rounded-full px-4 py-2 type-label-button text-muted transition hover:bg-surface-hover hover:text-heading"
               >
                 {item.label}
               </a>
@@ -65,7 +65,7 @@ export function Navbar() {
                 transition
                 className="z-60 flex w-52 max-w-[calc(100vw-2rem)] origin-top-right flex-col gap-1 rounded-xl border border-border bg-background/95 p-2 shadow-2xl shadow-shadow-overlay backdrop-blur-xl transition duration-150 ease-out [--anchor-gap:0.75rem] [--anchor-padding:1rem] data-closed:-translate-y-1 data-closed:scale-95 data-closed:opacity-0 motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <p className="px-3 pb-2 pt-1 font-sans text-xs uppercase tracking-[0.18em] text-subtle">
+                <p className="px-3 pb-2 pt-1 type-label-badge uppercase text-subtle">
                   Me Contacter
                 </p>               
                 {contact.links.map((link) => {
@@ -77,7 +77,7 @@ export function Navbar() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+                    className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 type-label-button text-muted transition hover:bg-surface-hover hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
                   >
                     {link.label}
                     <Icon className="size-4 shrink-0 text-ink-accent" aria-hidden="true"/>

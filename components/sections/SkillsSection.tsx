@@ -1,5 +1,5 @@
 import { Badge } from "@teopartesi/source-design-system";
-import { Cloud, Code2, Workflow, type LucideIcon } from "lucide-react";
+import { Bot, Cloud, Code2, ListChecks, Workflow, type LucideIcon } from "lucide-react";
 
 import { skills } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
@@ -8,6 +8,8 @@ const categoryIcons: Record<string, LucideIcon> = {
   DevOps: Workflow,
   "Cloud & Infra": Cloud,
   "Développement Web": Code2,
+  "Tests et qualité": ListChecks,
+  "Assistants IA": Bot,
 };
 
 export function SkillsSection() {
@@ -15,10 +17,9 @@ export function SkillsSection() {
     <Section
       id="skills"
       eyebrow="Compétences"
-      title="Une stack orientée produit, automatisation et déploiement."
-      description="Un socle utilisé sur ce portfolio, de l'interface Next.js jusqu'à la livraison versionnée sur la VM OVH."
+      title="Les outils que j’utilise en mission et sur mes projets."
     >
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group) => {
           const CategoryIcon = categoryIcons[group.category] ?? Code2;
 
@@ -35,7 +36,7 @@ export function SkillsSection() {
                     aria-hidden="true"
                   />
                 </span>
-                <h3 className="text-xl font-semibold text-heading">
+                <h3 className="type-heading-card text-heading">
                   {group.category}
                 </h3>
               </div>

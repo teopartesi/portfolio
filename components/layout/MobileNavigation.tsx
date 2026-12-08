@@ -55,7 +55,7 @@ export function MobileNavigation() {
                 key={item.href}
                 href={item.href}
                 onClick={() => close()}
-                className="flex min-h-11 items-center rounded-lg px-4 py-3 text-base font-medium text-muted transition hover:bg-surface-hover hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent motion-reduce:transition-none"
+                className="flex min-h-11 items-center rounded-lg px-4 py-3 type-label-button text-muted transition hover:bg-surface-hover hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent motion-reduce:transition-none"
               >
                 {item.label}
               </a>
