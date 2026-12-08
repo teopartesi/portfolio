@@ -9,7 +9,8 @@ Ce document présente les évolutions prévues pour améliorer l'infrastructure 
 - [x] Validation automatique des pull requests et de `main`
 - [x] Build automatique des images Docker
 - [x] Publication des images sur GitHub Container Registry (GHCR)
-- [x] Release manuelle et déploiement GitHub Actions sur la VPS
+- [x] Release automatique sur `main`, lancement manuel et déploiement GitHub Actions sur la VPS
+- [x] Reprise d'une release interrompue après création du tag, sans modifier ce tag
 
 ---
 

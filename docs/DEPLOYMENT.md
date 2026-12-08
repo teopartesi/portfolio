@@ -151,11 +151,11 @@ Les responsabilités GitHub Actions sont séparées dans trois workflows :
 - `ci.yml` lance le lint, les tests de configuration Semantic Release, le build
   Next.js, puis le job `build-docker` construit et scanne l'image avec Trivy ;
   le job `docker-smoke` reconstruit et teste le conteneur après succès du scan.
-  Ces contrôles s'exécutent sur les pull requests et les pushs vers `main`, ainsi
-  que lors de l'appel par la release. Le SARIF est conservé 14 jours comme
+  Ces contrôles s'exécutent sur les pull requests et lors de l'appel par la
+  release sur `main`. Le SARIF est conservé 14 jours comme
   artifact et importé dans GitHub Code scanning ;
-- `release.yml` orchestre manuellement la validation, le versionnage puis le
-  déploiement depuis `main` ;
+- `release.yml` orchestre la validation, le versionnage puis le déploiement à
+  chaque push sur `main`, avec un lancement manuel également disponible ;
 - `deploy.yml` est appelé par le workflow de release pour publier l'image sur
   GHCR, puis mettre à jour le VPS et Azure Container Apps.
 
@@ -163,17 +163,18 @@ Le workflow manuel `azure-lab-check.yml` (**Azure Lab - Test OIDC**) permet en
 complément de tester la connexion Azure et de lire la configuration de la
 Container App. Il ne déploie aucune image et ne fait pas partie de la chaîne de release.
 
-Un push sur `main` ne déploie donc plus directement en production. Pour publier
-une version :
+Un push sur `main` lance cette chaîne et déploie si une version est créée ou
+reprise. Pour la lancer manuellement :
 
 1. ouvrir l'onglet **Actions** du dépôt GitHub ;
 2. sélectionner **Release** (`release.yml`) ;
 3. cliquer sur **Run workflow** et sélectionner la branche `main` ;
 4. attendre la validation du lint, des tests de configuration Semantic Release,
    du build, du smoke test Docker et du scan Trivy ;
-5. laisser `semantic-release` analyser les commits Gitmoji et Conventional
-   Commits depuis le dernier tag, mettre à jour `CHANGELOG.md`, créer le commit
-   de release, le nouveau tag et la GitHub Release ;
+5. laisser `scripts/release.mjs` reprendre une éventuelle release interrompue ;
+   sinon, il appelle `semantic-release` pour analyser les commits Gitmoji et
+   Conventional Commits depuis le dernier tag, mettre à jour `CHANGELOG.md`,
+   créer le commit de release, le nouveau tag et la GitHub Release ;
 6. laisser le workflow réutilisable publier l'image avec les tags `latest` et
    `<version>`, puis déployer cette version sur les deux cibles.
 
@@ -251,6 +252,48 @@ uniquement ce fichier, puis place le tag `v<version>` sur ce commit. Le marqueur
 `[skip ci]` évite de relancer le workflow CI pour ce commit généré. Les règles de
 protection de `main` doivent autoriser le `GITHUB_TOKEN` du workflow de release
 à pousser ce commit ; sinon la release s'arrête avant la création du tag.
+
+### Reprise d'une release interrompue
+
+Le [run du 8 décembre 2026](https://github.com/teopartesi/portfolio/actions/runs/48097760407)
+a créé le commit de changelog et le tag `v2.1.0`, puis GitHub a refusé le push
+de `refs/notes/semantic-release-v2.1.0` avec le motif générique `(failed)`.
+La GitHub Release n'a pas été publiée et le déploiement a été ignoré. Le log
+ne permet pas d'attribuer ce refus à un problème de permissions ou à une panne.
+
+Avant toute nouvelle analyse de commits, `scripts/release.mjs` vérifie la GitHub
+Release du dernier tag stable accessible depuis le commit de `main` testé.
+Si elle manque (HTTP 404 uniquement), il reprend cette version :
+
+1. vérifier que le tag distant désigne le même commit, que le commit est un
+   commit Semantic Release modifiant seulement `CHANGELOG.md` et que la première
+   entrée de ce changelog correspond à la version ;
+2. récupérer la note Git existante ou créer la note du canal stable, puis
+   tenter son push trois fois au maximum, sans force ni remplacement d'un
+   canal différent ;
+3. créer la GitHub Release avec les notes du changelog **au tag**, puis transmettre
+   ce tag et sa version sans `v` au déploiement habituel.
+
+Le même traitement s'applique si Semantic Release échoue précisément pendant
+le push de cette note après avoir créé un nouveau tag dans l'exécution courante.
+Les autres erreurs restent bloquantes, y compris les erreurs HTTP d'authentification
+et les refus de push persistants. Les sorties de déploiement ne sont écrites
+qu'après réussite. Les tags et les commits ne sont jamais déplacés ou supprimés.
+
+La reprise est prioritaire : les nouveaux commits après le tag seront analysés
+lors de l'exécution suivante. Les commentaires de succès sur les issues et PR
+ne sont pas rejoués pour la version récupérée. Une version déjà publiée n'est
+pas republiée ni redéployée en l'absence de nouveaux commits publiables.
+
+Après intégration de ce correctif, un nouveau push sur `main` ou un nouveau
+**Run workflow** sur `main` utilise cette reprise. **Re-run jobs** sur l'ancien
+run utilise son ancien workflow et son ancien code ; il ne charge pas le correctif.
+Ne pas effacer le tag `v2.1.0` ni modifier le changelog pour contourner l'échec.
+
+Le retour arrière consiste à restaurer le workflow précédent ; il retire la
+reprise automatique, sans changer les releases ni les images déjà publiées.
+Si une version a été déployée après reprise, appliquer le rollback propre à
+chaque cible décrit plus bas pour revenir à une image stable antérieure.
 
 La GitHub Release est créée avant le déploiement, conformément au flux de
 promotion choisi. Si la publication de l'image ou un déploiement échoue, la

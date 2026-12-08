@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:release-config": "node --test tests/release-config.test.mjs",
+    "test:release-config": "node --test tests/release-config.test.mjs tests/release-recovery.test.mjs",
     "semantic-release": "semantic-release",
     "cv:pdf": "node scripts/generate-cv.mjs",
     "prebuild": "node scripts/generate-cv.mjs",

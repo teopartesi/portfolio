@@ -14,7 +14,7 @@ Ce document décrit l'infrastructure utilisée pour héberger le portfolio.
 
 ```mermaid
 flowchart TD
-    R["Release manuelle sur main"] --> P["publish : image GHCR versionnée"]
+    R["Release sur main : push ou lancement manuel"] --> P["publish : image GHCR versionnée"]
     P --> V["deploy-vps : runner portfolio-prod"]
     P --> A["deploy-azure : OIDC, azure-lab"]
     V --> C["VPS : Docker Compose et Traefik"]
@@ -22,7 +22,7 @@ flowchart TD
 ```
 
 `release.yml` appelle `deploy.yml` lorsqu'une version Semantic Release est
-créée. `publish` construit au tag Git `v<version>` et publie
+créée ou reprise après une interruption de publication. `publish` construit au tag Git `v<version>` et publie
 `ghcr.io/teopartesi/portfolio:<version>` ainsi que `latest`. Les jobs
 `deploy-vps` et `deploy-azure` dépendent tous deux de `publish` et peuvent
 s'exécuter en parallèle. Ils déploient le tag de version sans `v`.
@@ -208,7 +208,7 @@ n'est pas requis par les déploiements Docker Compose ou Container Apps actuels.
 
 ## Évolutions possibles
 
-- Ajouter un environnement de préproduction avant la release manuelle.
+- Ajouter un environnement de préproduction avant la promotion d'une release.
 - Automatiser les contrôles de disponibilité Azure et le rollback vers une
   version GHCR ou une révision validée (procédure manuelle documentée aujourd'hui).
 - Monitoring avec Prometheus et Grafana.

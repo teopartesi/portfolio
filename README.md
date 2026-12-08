@@ -12,8 +12,8 @@ conteneurisée et déployée sur OVH et Azure Container Apps.
 [🌐 Voir le portfolio](https://teopartesi.fr/) · [🚀 Démarrer en local](#-démarrer-en-local) · [📚 Documentation](#-documentation) · [👔 LinkedIn](https://www.linkedin.com/in/t%C3%A9o-partesi/)
 
 <p>
-  <a href="https://github.com/teopartesi/portfolio/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush"><img src="https://img.shields.io/github/actions/workflow/status/teopartesi/portfolio/ci.yml?branch=main&amp;event=push&amp;style=flat&amp;label=CI%20%C2%B7%20main&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1f2937" alt="État de la CI sur les pushs vers main"></a>
-  <a href="https://github.com/teopartesi/portfolio/actions/workflows/release.yml?query=branch%3Amain+event%3Aworkflow_dispatch"><img src="https://img.shields.io/github/actions/workflow/status/teopartesi/portfolio/release.yml?branch=main&amp;event=workflow_dispatch&amp;style=flat&amp;label=Release&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1f2937" alt="État du workflow de release lancé sur main"></a>
+  <a href="https://github.com/teopartesi/portfolio/actions/workflows/ci.yml?query=event%3Apull_request"><img src="https://img.shields.io/github/actions/workflow/status/teopartesi/portfolio/ci.yml?event=pull_request&amp;style=flat&amp;label=CI%20%C2%B7%20PR&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1f2937" alt="État de la CI sur les pull requests"></a>
+  <a href="https://github.com/teopartesi/portfolio/actions/workflows/release.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/teopartesi/portfolio/release.yml?branch=main&amp;style=flat&amp;label=Release&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1f2937" alt="État du workflow de release lancé sur main"></a>
   <a href="https://github.com/teopartesi/portfolio/releases/latest"><img src="https://img.shields.io/github/v/release/teopartesi/portfolio?style=flat&amp;label=Version&amp;logo=github&amp;logoColor=white&amp;labelColor=1f2937&amp;color=0891b2" alt="Dernière version publiée sur GitHub"></a>
   <a href="https://github.com/teopartesi/portfolio/pkgs/container/portfolio"><img src="https://img.shields.io/badge/GHCR-images-2563eb?style=flat&amp;logo=docker&amp;logoColor=white&amp;labelColor=1f2937" alt="Images Docker du portfolio sur GHCR"></a>
 </p>
@@ -72,8 +72,8 @@ préproduction qui conditionne le déploiement du VPS.
 
 ## 🔄 CI, releases et déploiement
 
-La [CI](./.github/workflows/ci.yml) s'exécute sur les pull requests et les pushs
-vers `main` : lint, tests de la configuration de release, build Next.js, puis
+La [CI](./.github/workflows/ci.yml) s'exécute sur les pull requests et est appelée
+par la release sur `main` : lint, tests de la configuration et de la reprise de release, build Next.js, puis
 construction et [scan Trivy de l'image Docker](./.github/workflows/ci.yml),
 puis smoke test HTTP du conteneur. Le scan filtre les gravités `HIGH`
 et `CRITICAL`, ignore les vulnérabilités sans correctif connu et bloque la CI
@@ -89,16 +89,19 @@ npm, les actions GitHub et l'image de base Node du Dockerfile. Ses pull requests
 passent par les mêmes contrôles CI avant toute fusion ; elles ne déclenchent pas
 directement de publication ni de déploiement.
 
-La publication d'une version se lance **manuellement** avec le workflow
-[Release](https://github.com/teopartesi/portfolio/actions/workflows/release.yml),
-depuis `main` :
+Le workflow [Release](https://github.com/teopartesi/portfolio/actions/workflows/release.yml)
+démarre à chaque push sur `main`. Il peut aussi être lancé manuellement depuis
+**Actions → Release → Run workflow**, sur `main` :
 
 1. Le workflow rejoue les contrôles CI.
-2. Semantic Release analyse les commits Gitmoji / Conventional Commits, puis crée le changelog, le tag `v<version>` et la GitHub Release si une nouvelle version est nécessaire.
+2. `scripts/release.mjs` reprend d'abord une éventuelle release interrompue après création du dernier tag stable. Sinon, Semantic Release analyse les commits Gitmoji / Conventional Commits, puis crée le changelog, le tag `v<version>` et la GitHub Release si une nouvelle version est nécessaire.
 3. Le [workflow de déploiement](./.github/workflows/deploy.yml) publie `ghcr.io/teopartesi/portfolio:<version>` et `latest`.
 4. Le VPS et Azure déploient le tag **`<version>` sans le préfixe `v`**. Sur Azure, le changement d'image crée une révision.
 
-Sans nouvelle release, la publication de l'image et le déploiement sont ignorés.
+Sans nouvelle release ni reprise, la publication de l'image et le déploiement sont ignorés.
+La reprise conserve le tag et son commit, retente les notes Git trois fois et
+publie les notes du changelog versionné. Elle est prioritaire sur les nouveaux
+commits ; une exécution suivante les analysera. Voir le [guide de reprise](./docs/DEPLOYMENT.md#reprise-dune-release-interrompue).
 Le tag `latest` est une commodité pour les essais manuels ; les déploiements du
 pipeline utilisent le tag de version. Un changement de `latest` ne redéploie pas
 automatiquement la Container App.

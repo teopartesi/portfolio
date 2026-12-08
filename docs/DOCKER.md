@@ -18,8 +18,8 @@ ni publication préalable ni connexion à GHCR. Les seuils, rapports SARIF et
 commandes de reproduction sont décrits dans [SECURITY.md](./SECURITY.md).
 
 Sa publication sur GitHub Container Registry
-(GHCR) intervient uniquement lorsqu'une release est déclenchée manuellement
-depuis la branche `main`.
+(GHCR) intervient lorsqu'une release est créée ou reprise par `release.yml`,
+déclenché par un push sur `main` ou par un lancement manuel sur cette branche.
 
 ---
 
