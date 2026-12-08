@@ -41,6 +41,10 @@ main .cv-sheet p, .cv-sheet p { font-family: inherit; }
   .cv-toolbar { display: none; }
   .cv-sheet { padding: 0; border: 0; max-width: none; font-size: 10pt; line-height: 1.32; }
   .cv-sheet.cv-pro { padding-top: 3mm; }
+  .cv-sheet .cv-intro { margin-top: .6em; }
+  .cv-sheet h2 { margin: .65em 0 .25em; }
+  .cv-job + .cv-job { margin-top: .5em; }
+  .cv-sheet dl > div { margin: .12em 0; }
   .cv-job, .cv-sheet dl > div { break-inside: avoid; }
   .cv-sheet h2 { break-after: avoid; }
 }

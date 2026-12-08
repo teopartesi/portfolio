@@ -28,7 +28,11 @@ Valeurs RVB de la collection « Couleur du portfolio ». Conserver l’opacité 
 
 Button/Primary et Button/Secondary : Default, Hover, Focus, Disabled. Correspondances CSS : état de repos, :hover, :focus-visible, :disabled pour un bouton natif. Le contour de focus extérieur fait 2 px ; l’opacité de l’état désactivé est de 45 %. Ne pas compter sur l’opacité seule pour désactiver une action. Les deux appels à l’action de l’accueil sont des liens vers #projects et #experience. Conserver les ancres HTML et la navigation clavier.
 
-Styles de texte (taille/interligne en px) : Heading/Hero 48/56 et Heading/Card 20/26 en Ubuntu ; Body/Intro 20/28, Body/Default 16/24 et Label/Button 16/20 en Rokkitt ; Label/Badge 12/16 en Ubuntu. Badge/Tech s’adapte à son libellé et hérite du thème parent.
+Styles de texte de référence (taille/interligne en px), identiques sur mobile et desktop : Heading/Hero 48/56 et Heading/Card 20/26 en Ubuntu Bold 700 ; Body/Intro 20/28 en Rokkitt Medium 500, Body/Default 16/24 en Rokkitt Regular 400 et Label/Button 16/20 en Rokkitt SemiBold 600 ; Label/Badge 12/16 en Ubuntu Medium 500. Les utilitaires `type-*` de `app/globals.css` appliquent ces styles aux composants du portfolio. Les titres des petites cartes « Approche », « Qualité » et « Ops mindset » utilisent Label/Button, conformément aux maquettes. Les CV gardent les styles dédiés de `app/cv/cv.css`. Badge/Tech s’adapte à son libellé et hérite du thème parent.
+
+Après retour de lecture, le portfolio ajoute `type-body-reading` en Rokkitt Regular 400, 18/28 px, pour les descriptions de sections, les textes des cartes À propos et Projets, les preuves de release et les résumés, listes et paragraphes IA du parcours. Les liens d’action restent en 16/20 px. Dans les expériences, l’entreprise figure sur une ligne séparée en Ubuntu Medium 500, 16/24 px, au-dessus du poste en Ubuntu Bold 700, 20/26 px. Ces adaptations améliorent la lecture sans modifier les couleurs ni les CV.
+
+Le rôle au-dessus du grand titre d’accueil utilise Ubuntu Medium 500 en 18/28 px. Les libellés de section « À propos », « Compétences », « Projets » et « Parcours » utilisent Ubuntu Medium 500 en 16/24 px. Ils conservent leurs capitales et leur couleur d’accent ; les badges restent en 12/16 px.
 
 ## Utilisation
 

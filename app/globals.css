@@ -94,8 +94,34 @@ a {
   text-decoration: none;
 }
 
-.portfolio-home :where(h1, h2, h3) {
-  font-family: var(--font-sans-stack);
+/* Text styles from the portfolio Figma library (size / line height). */
+@utility type-heading-hero {
+  @apply font-sans text-5xl/14 font-bold;
+}
+
+@utility type-heading-card {
+  @apply font-sans text-xl/[1.625rem] font-bold;
+}
+
+@utility type-body-intro {
+  @apply font-serif text-xl/7 font-medium;
+}
+
+@utility type-body-default {
+  @apply font-serif text-base/6 font-normal;
+}
+
+/* Larger text for detailed portfolio copy; CV styles remain independent. */
+@utility type-body-reading {
+  @apply font-serif text-lg/7 font-normal;
+}
+
+@utility type-label-button {
+  @apply font-serif text-base/5 font-semibold;
+}
+
+@utility type-label-badge {
+  @apply font-sans text-xs/4 font-medium;
 }
 
 @media (prefers-reduced-motion: reduce) {

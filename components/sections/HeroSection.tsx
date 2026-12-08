@@ -8,13 +8,13 @@ export function HeroSection() {
       <div className="hero-background absolute inset-0 -z-10" />
       <div className="mx-auto grid min-h-[calc(100svh-73px)] max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-3xl">
-          <p className="mb-5 font-sans text-sm uppercase tracking-[0.24em] text-ink-accent">
+          <p className="mb-5 font-sans text-lg/7 font-medium uppercase text-ink-accent">
             {profile.role}
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-heading sm:text-5xl">
+          <h1 className="type-heading-hero text-heading">
             Construire, automatiser et déployer des expériences web fiables.
           </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-7 text-foreground">
+          <p className="mt-6 max-w-2xl type-body-intro text-foreground">
             {profile.tagline}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

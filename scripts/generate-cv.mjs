@@ -23,6 +23,7 @@ const output = resolve("public/cv-downloads");
 const temp = await mkdtemp(join(tmpdir(), "portfolio-cv-"));
 const macDisplayLog = /\] CVDisplayLinkCreateWithCGDisplay failed\. CVReturn: -6670$/;
 const macAllocatorLog = "Trying to load the allocator multiple times. This is *not* supported.";
+const macTaskPolicyLog = /^\[\d+:\d+:\d{4}\/\d{6}\.\d+:ERROR:base\/process\/process_mac\.cc:\d+\] task_policy_set TASK_(?:CATEGORY|SUPPRESSION)_POLICY: \(os\/kern\) invalid argument \(4\)$/;
 
 await mkdir(output, { recursive: true });
 try {
@@ -52,7 +53,8 @@ try {
 
     for (const line of diagnostics.split(/\r?\n/)) {
       if (!line || line === `${bytes.length} bytes written to file ${pdf}`) continue;
-      if (process.platform === "darwin" && (macDisplayLog.test(line) || line === macAllocatorLog)) continue;
+      // Only omit these macOS diagnostics after Chrome exits successfully with a valid PDF.
+      if (process.platform === "darwin" && (macDisplayLog.test(line) || line === macAllocatorLog || macTaskPolicyLog.test(line))) continue;
       console.error(line);
     }
     // The temp directory may be on a different volume from the checkout.
