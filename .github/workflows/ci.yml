@@ -117,7 +117,7 @@ jobs:
           docker run --detach --publish 3000:3000 --name portfolio portfolio:${{ github.sha }}
 
           trap 'docker logs portfolio; docker stop portfolio >/dev/null' EXIT
-          curl --retry 30 --retry-connrefused --retry-delay 1 --fail --silent \
+          curl --retry 30 --retry-all-errors --retry-delay 1 --fail --silent --show-error \
             http://localhost:3000/ --output home.html
           grep -Fq 'href="/cv"' home.html
 
