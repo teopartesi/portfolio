@@ -40,7 +40,7 @@ export function Footer() {
             );
           })}
         </nav>
-        <p className="text-center font-mono text-xs uppercase tracking-[0.2em] lg:justify-self-end lg:text-right">
+        <p className="text-center font-sans text-xs uppercase tracking-[0.2em] lg:justify-self-end lg:text-right">
           Next.js · GitHub Actions · Docker
         </p>
       </div>

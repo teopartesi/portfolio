@@ -8,7 +8,7 @@ export function HeroSection() {
       <div className="hero-background absolute inset-0 -z-10" />
       <div className="mx-auto grid min-h-[calc(100svh-73px)] max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-3xl">
-          <p className="mb-5 font-mono text-sm uppercase tracking-[0.24em] text-ink-accent">
+          <p className="mb-5 font-sans text-sm uppercase tracking-[0.24em] text-ink-accent">
             {profile.role}
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-heading sm:text-5xl">

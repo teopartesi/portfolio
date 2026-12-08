@@ -8,7 +8,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("@fontsource-variable/rokkitt/files/rokkitt-latin-wght-normal.woff2") format("woff2");
+  src: url("../node_modules/@fontsource-variable/rokkitt/files/rokkitt-latin-wght-normal.woff2") format("woff2");
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -60,6 +60,7 @@
   --color-shadow-accent: var(--shadow-accent);
   --color-shadow-overlay: var(--shadow-overlay);
   --font-sans: var(--font-sans-stack);
+  --font-serif: Rokkitt, Georgia, serif;
   --font-mono: var(--font-mono-stack);
 }
 
@@ -93,8 +94,8 @@ a {
   text-decoration: none;
 }
 
-main p:not([class*="font-mono"]) {
-  font-family: Rokkitt, Georgia, serif;
+.portfolio-home :where(h1, h2, h3) {
+  font-family: var(--font-sans-stack);
 }
 
 @media (prefers-reduced-motion: reduce) {
