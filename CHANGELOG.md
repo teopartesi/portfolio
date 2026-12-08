@@ -1,3 +1,31 @@
+# [2.1.0](https://github.com/teopartesi/portfolio/compare/v2.0.1...v2.1.0) (2026-12-08)
+
+
+### ✅ Add, update, or pass tests
+
+* **cv:** Check PDF downloads through the running portfolio ([1cc6740](https://github.com/teopartesi/portfolio/commit/1cc6740f2b94c9593aa0800b61f740dffbeeb7f4))
+
+
+### ✨ Introduce new features
+
+* **cv:** Generate downloadable CVs from portfolio data ([9058299](https://github.com/teopartesi/portfolio/commit/9058299681381229b21223746a20f3f1ba4b2200))
+
+
+### 🐛 Fix a bug
+
+* **ci:** Retry connections reset during container startup ([6a5d264](https://github.com/teopartesi/portfolio/commit/6a5d2646e0fc7c3f9f89540f43f743b98ae413ea))
+* **portfolio:** Align typography with Figma and clean up CV export logs ([4276aaa](https://github.com/teopartesi/portfolio/commit/4276aaac83cc853115716c2e124d8d78a84dec2f))
+
+
+### 💄 Add or update the UI and style files
+
+* **style:** Update UI files and modify data and elements in page ([f8c5a65](https://github.com/teopartesi/portfolio/commit/f8c5a6545563b02ac42b1957eeb471247ef23230))
+
+
+### Chores
+
+* **deps:** bump the nextjs group with 2 updates ([de996c5](https://github.com/teopartesi/portfolio/commit/de996c5fd853c5a8850b9c50c79b0a6ac9ba2523))
+
 ## [2.0.1](https://github.com/teopartesi/portfolio/compare/v2.0.0...v2.0.1) (2026-12-04)
 
 
