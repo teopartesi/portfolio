@@ -17,8 +17,9 @@ export function HeroSection() {
           <p className="mt-6 max-w-2xl text-xl leading-7 text-foreground">
             {profile.tagline}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#projects">Voir mes projets</ButtonLink>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ButtonLink href="/cv">Consulter mon CV</ButtonLink>
+            <ButtonLink variant="secondary" href="#projects">Voir mes projets</ButtonLink>
             <ButtonLink href="#experience" variant="secondary">Voir mon parcours</ButtonLink>
           </div>
         </div>

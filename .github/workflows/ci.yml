@@ -38,6 +38,24 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Check both A4 CV downloads
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          for variant in clair pro; do
+            file="public/cv-downloads/Teo-Partesi-${variant}.pdf"
+            pdfinfo "$file" | grep -Eq '^Pages: +1$'
+            pdfinfo "$file" | grep -E '^Page size:.*A4'
+            pdftotext -layout "$file" - | grep -F 'AUBAY SOLUTEC'
+          done
+
+      - name: Save CV previews
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-pdf
+          path: public/cv-downloads/*.pdf
+          if-no-files-found: error
+
   build-docker:
     name: Build 🐳 Docker Image & ☢️ Trivy Scan
     runs-on: ubuntu-latest

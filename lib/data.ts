@@ -211,6 +211,7 @@ export const experience = [
   {
     period: "2024 – 2025",
     type: "🎓 Projet académique",
+    includeInCv: false,
     organization: "ESME Sudria",
     role: "Projet de fin d'études d'ingénieur",
     summary:
@@ -238,6 +239,7 @@ export const experience = [
   {
     period: "2023",
     type: "🤝 Job étudiant",
+    includeInCv: false,
     organization: "CLAVIM",
     role: "Animateur",
     summary:
@@ -275,4 +277,14 @@ export const contact = {
       href: "mailto:teopart@hotmail.com",
     },
   ],
+} as const;
+
+export const cv = {
+  variants: { clair: "Clair · sans photo", pro: "Pro · avec photo" },
+  education: {
+    degree: "Diplôme d’ingénieur · ESME Sudria",
+    detail: "Systèmes embarqués, Innovation & Design · Semestre d’échange à Riga",
+    period: "2020 – 2025",
+  },
+  languages: "Français natif · Anglais B2",
 } as const;

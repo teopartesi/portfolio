@@ -1,5 +1,7 @@
 # 🚀 Deployment Guide
 
+La CI vérifie que les deux CV contiennent du texte et tiennent sur une page A4. Les deux PDF de la révision testée sont téléchargeables dans l’artefact `cv-pdf`. Ils sont régénérés pendant la construction de l’image de release. Un retour à une image précédente restaure également ses CV.
+
 Ce document décrit la stratégie de déploiement du portfolio.
 
 Le pipeline de release déploie la même image GHCR versionnée vers deux cibles :

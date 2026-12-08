@@ -27,6 +27,12 @@ conteneurisée et déployée sur OVH et Azure Container Apps.
 - **Des aperçus pour le partage** : métadonnées SEO, sitemap, `robots.txt` et images Open Graph/Twitter.
 - **Un projet DevOps concret** : contrôles CI, releases sémantiques, images Docker versionnées et deux cibles de déploiement.
 
+## CV téléchargeable
+
+Depuis l’accueil, **Consulter mon CV** ouvre `/cv`. Choisir **Clair** (sans photo) ou **Pro** (avec photo), puis **Télécharger le PDF**. Les deux versions reprennent le profil, les compétences, la formation et les expériences de `lib/data.ts`. Par défaut, une nouvelle expérience apparaît avec ses deux premières réalisations. Utiliser `includeInCv: false` pour la réserver au portfolio.
+
+La commande `npm run cv:pdf` régénère les PDF A4 à partir du même composant que l’aperçu HTML. Elle s’exécute avant `npm run dev` et `npm run build`. En développement, la relancer après une modification du contenu pour rafraîchir les téléchargements. Installer Google Chrome localement ou définir `CHROME_BIN` avec le chemin vers Chromium. Les fichiers générés dans `public/cv-downloads/` sont exclus de Git. La CI les rend disponibles dans l’artefact **cv-pdf**.
+
 ## 🧰 Stack technique
 
 <p>

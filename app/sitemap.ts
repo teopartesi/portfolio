@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: siteMetadata.url,
     },
+    { url: new URL("/cv", siteMetadata.url).href },
   ];
 }
