@@ -1,3 +1,15 @@
+## [2.1.1](https://github.com/teopartesi/portfolio/compare/v2.1.0...v2.1.1) (2026-12-14)
+
+
+### 🐛 Fix a bug
+
+* **release:** Fix job release in CI ([69c4e07](https://github.com/teopartesi/portfolio/commit/69c4e07a87199fc29289988c42101f90051fe378))
+
+
+### Chores
+
+* **deps:** bump node ([e2cc0c2](https://github.com/teopartesi/portfolio/commit/e2cc0c227b0a0a2e68c04caea886d35e8b8e11a4))
+
 # [2.1.0](https://github.com/teopartesi/portfolio/compare/v2.0.1...v2.1.0) (2026-12-08)
 
 
